@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFlex LMS – Learn Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --orange:#f97316;--orange-d:#ea6a0a;--orange-lt:#fff7ed;--orange-mid:#fed7aa;
+  --navy:#0f172a;--navy-2:#1e293b;--slate:#475569;--slate-lt:#94a3b8;
+  --border:#e2e8f0;--bg:#fff;--bg-2:#f8fafc;--bg-3:#f1f5f9;
+  --text:#0f172a;--text-2:#334155;--text-3:#64748b;
+  --emerald:#10b981;--violet:#8b5cf6;--rose:#f43f5e;--amber:#f59e0b;--sky:#0ea5e9;
+  --r:12px;--font-h:'Fraunces',serif;--font-b:'Plus Jakarta Sans',sans-serif;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --sh-md:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
+  --sh-lg:0 20px 40px rgba(0,0,0,.1),0 8px 16px rgba(0,0,0,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg-2);}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+.page{display:none;}.page.active{display:block;}
+
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm);}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#f43f5e);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(249,115,22,.35);}
+.logo-text{font-size:1.2rem;font-weight:800;color:var(--navy);}
+.logo-text span{color:var(--orange);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-link{padding:8px 16px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--slate);cursor:pointer;transition:all .2s;border:none;background:none;letter-spacing:.02em;}
+.nav-link:hover,.nav-link.active{color:var(--orange);background:var(--orange-lt);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.btn{font-family:var(--font-b);cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-orange{padding:10px 22px;border-radius:10px;background:var(--orange);color:#fff;font-size:.88rem;font-weight:700;box-shadow:0 4px 14px rgba(249,115,22,.3);}
+.btn-orange:hover{background:var(--orange-d);transform:translateY(-1px);box-shadow:0 6px 20px rgba(249,115,22,.4);}
+.btn-outline{padding:10px 22px;border-radius:10px;background:transparent;color:var(--navy);font-size:.88rem;font-weight:600;border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+.btn-sm{padding:7px 14px;border-radius:8px;font-size:.82rem;font-weight:600;}
+.btn-ghost{padding:8px 16px;border-radius:8px;background:var(--bg-2);color:var(--slate);font-size:.85rem;font-weight:600;border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+.btn-yt{padding:9px 16px;border-radius:9px;background:#ff0000;color:#fff;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:7px;}
+.btn-yt:hover{background:#cc0000;transform:translateY(-1px);}
+.btn-link{padding:9px 16px;border-radius:9px;background:var(--navy);color:#fff;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:7px;}
+.btn-link:hover{background:var(--navy-2);transform:translateY(-1px);}
+.nav-chip{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;background:var(--bg-2);border:1.5px solid var(--border);border-radius:100px;}
+.nav-chip-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f43f5e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;}
+.nav-chip-name{font-size:.85rem;font-weight:600;color:var(--navy);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none;}
+.hamburger span{width:22px;height:2px;background:var(--navy);border-radius:2px;display:block;}
+@media(max-width:860px){.hamburger{display:flex;}.nav-links{display:none;flex-direction:column;align-items:flex-start;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:1rem;box-shadow:var(--sh-md);}.nav-links.open{display:flex;}.nav-link{width:100%;padding:10px 16px;}}
+
+/* ── PAGE HERO BANNER ── */
+.page-hero{position:relative;height:320px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,.78) 0%,rgba(249,115,22,.3) 100%);}
+.page-hero-content{position:relative;z-index:1;color:#fff;}
+.page-hero-content h1{font-family:var(--font-h);font-size:clamp(2.5rem,6vw,4rem);font-weight:700;}
+.breadcrumb{margin-top:.5rem;font-size:.9rem;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;gap:8px;}
+.breadcrumb span{color:var(--orange);}
+
+/* ── HOME HERO ── */
+.home-hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 72px);align-items:center;padding:0 5%;background:linear-gradient(135deg,#fff7ed 0%,#fff 50%,#f0f9ff 100%);position:relative;overflow:hidden;}
+.home-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.07) 0%,transparent 70%);}
+.hero-left{padding-right:2rem;animation:fadeUp .7s ease both;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:100px;background:var(--orange-lt);border:1px solid var(--orange-mid);color:var(--orange);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero-left h1{font-family:var(--font-h);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--navy);}
+.hero-left h1 em{color:var(--orange);font-style:italic;}
+.hero-left p{font-size:1.05rem;color:var(--text-3);margin:1.2rem 0 2rem;max-width:480px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:32px;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.h-stat-num{font-family:var(--font-h);font-size:1.8rem;font-weight:700;color:var(--orange);}
+.h-stat-label{font-size:.78rem;color:var(--text-3);font-weight:500;}
+.hero-right{position:relative;animation:fadeUp .8s ease .1s both;display:flex;align-items:center;justify-content:center;}
+.hero-img-wrap{position:relative;width:100%;max-width:520px;}
+.hero-img-wrap img{width:100%;border-radius:20px;box-shadow:var(--sh-lg);object-fit:cover;height:480px;}
+.hero-float-card{position:absolute;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--sh-md);display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:600;color:var(--navy);border:1px solid var(--border);}
+.hero-float-card.tl{top:30px;left:-40px;}
+.hero-float-card.br{bottom:40px;right:-40px;}
+.hfc-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+@media(max-width:860px){.home-hero{grid-template-columns:1fr;padding:3rem 5%;}.hero-right,.hero-float-card{display:none;}}
+
+/* ── SECTIONS ── */
+.section{padding:80px 5%;}
+.section-alt{background:var(--bg-2);}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);}
+.section-tag::before,.section-tag::after{content:'';display:block;width:28px;height:2px;background:var(--orange);}
+.section-title{font-family:var(--font-h);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--navy);line-height:1.15;}
+.section-sub{color:var(--text-3);font-size:1rem;margin-top:.5rem;}
+
+/* ── FEATURE CARDS ── */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:3rem;}
+.feat-card{padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--border);box-shadow:var(--sh-sm);transition:all .3s;}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:var(--orange-mid);}
+.feat-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem;}
+.feat-icon.o{background:var(--orange-lt);}
+.feat-icon.g{background:#dcfce7;}
+.feat-icon.b{background:#e0f2fe;}
+.feat-icon.v{background:#ede9fe;}
+.feat-icon.r{background:#fff1f2;}
+.feat-icon.a{background:#fffbeb;}
+.feat-card h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;}
+.feat-card p{font-size:.86rem;color:var(--text-3);line-height:1.6;}
+
+/* ── COURSE CARDS ── */
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:2.5rem;}
+.course-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm);cursor:pointer;transition:all .3s;display:flex;flex-direction:column;}
+.course-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:transparent;}
+.cc-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;}
+.th-orange{background:linear-gradient(135deg,#fff7ed,#fed7aa);}
+.th-sky{background:linear-gradient(135deg,#e0f2fe,#bae6fd);}
+.th-emerald{background:linear-gradient(135deg,#dcfce7,#a7f3d0);}
+.th-violet{background:linear-gradient(135deg,#ede9fe,#ddd6fe);}
+.th-rose{background:linear-gradient(135deg,#fff1f2,#fecdd3);}
+.th-amber{background:linear-gradient(135deg,#fffbeb,#fde68a);}
+.cc-body{padding:18px;flex:1;display:flex;flex-direction:column;}
+.cc-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.7rem;}
+.tag-orange{background:var(--orange-lt);color:var(--orange);}
+.tag-sky{background:#e0f2fe;color:#0284c7;}
+.tag-emerald{background:#dcfce7;color:#059669;}
+.tag-violet{background:#ede9fe;color:#7c3aed;}
+.tag-rose{background:#fff1f2;color:#e11d48;}
+.tag-amber{background:#fffbeb;color:#d97706;}
+.cc-title{font-weight:700;font-size:.97rem;color:var(--navy);line-height:1.35;margin-bottom:.3rem;}
+.cc-instructor{font-size:.77rem;color:var(--text-3);display:flex;align-items:center;gap:5px;margin-bottom:.6rem;}
+.cc-meta{display:flex;gap:14px;font-size:.76rem;color:var(--text-3);margin-bottom:.8rem;}
+.cc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.8rem;border-top:1px solid var(--border);margin-top:auto;}
+.cc-rating{display:flex;align-items:center;gap:4px;font-size:.8rem;font-weight:600;color:var(--amber);}
+.pill{display:inline-block;padding:3px 9px;border-radius:100px;font-size:.7rem;font-weight:700;}
+.pill-orange{background:var(--orange-lt);color:var(--orange);}
+.pill-green{background:#dcfce7;color:#059669;}
+.pill-rose{background:#fff1f2;color:#e11d48;}
+.pill-gray{background:var(--bg-3);color:var(--slate-lt);}
+.pill-sky{background:#e0f2fe;color:#0284c7;}
+.cat-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:2rem;}
+.cat-btn{padding:7px 18px;border-radius:100px;font-size:.82rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--slate);transition:all .2s;}
+.cat-btn:hover,.cat-btn.active{background:var(--orange);color:#fff;border-color:var(--orange);}
+.progress-bar{height:5px;background:var(--bg-3);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),#f59e0b);border-radius:3px;transition:width .5s;}
+
+/* ── COURSE DETAIL / VIDEO ── */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:1rem;}
+.video-card{border-radius:12px;border:1px solid var(--border);overflow:hidden;background:#fff;box-shadow:var(--sh-sm);transition:all .3s;}
+.video-card:hover{box-shadow:var(--sh-md);border-color:var(--orange-mid);}
+.video-thumb{height:160px;background:#000;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.video-thumb img{width:100%;height:100%;object-fit:cover;opacity:.85;}
+.yt-play{position:absolute;width:52px;height:52px;background:rgba(255,0,0,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;box-shadow:0 4px 16px rgba(0,0,0,.4);}
+.video-info{padding:14px;}
+.video-title{font-weight:700;font-size:.88rem;color:var(--navy);margin-bottom:4px;line-height:1.3;}
+.video-sub{font-size:.76rem;color:var(--text-3);}
+.video-btn-row{display:flex;gap:8px;margin-top:10px;}
+.resource-list{display:flex;flex-direction:column;gap:10px;margin-top:1rem;}
+.resource-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:10px;background:var(--bg-2);border:1px solid var(--border);}
+.resource-item:hover{border-color:var(--orange-mid);}
+.res-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.res-icon.yt{background:#fff0f0;color:#ff0000;}
+.res-icon.doc{background:#e0f2fe;color:#0284c7;}
+.res-icon.link{background:#ede9fe;color:#7c3aed;}
+.res-title{font-size:.87rem;font-weight:600;color:var(--navy);}
+.res-sub{font-size:.74rem;color:var(--text-3);}
+
+/* ── ABOUT ── */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img{position:relative;}
+.about-img img{width:100%;border-radius:20px;box-shadow:var(--sh-lg);object-fit:cover;height:440px;}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--orange);color:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 8px 24px rgba(249,115,22,.35);text-align:center;}
+.about-badge .num{font-family:var(--font-h);font-size:2.2rem;font-weight:700;line-height:1;}
+.about-badge .lbl{font-size:.75rem;font-weight:600;opacity:.9;}
+.about-text h2{font-family:var(--font-h);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1rem;}
+.about-text p{color:var(--text-3);font-size:.95rem;margin-bottom:1rem;line-height:1.75;}
+.check-list{list-style:none;margin:1.2rem 0 2rem;display:flex;flex-direction:column;gap:10px;}
+.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--text-2);}
+.check-list li::before{content:'✓';width:20px;height:20px;background:var(--orange-lt);color:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:3rem;}
+.team-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px 20px;text-align:center;box-shadow:var(--sh-sm);transition:all .3s;}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);}
+.team-avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#fff;}
+.team-card h4{font-size:.95rem;font-weight:700;color:var(--navy);}
+.team-card p{font-size:.78rem;color:var(--text-3);margin-top:3px;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:2rem;}
+.val-card{padding:24px;border-radius:var(--r);border-left:4px solid var(--orange);background:var(--bg-2);}
+.val-card h4{font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+.val-card p{font-size:.85rem;color:var(--text-3);}
+@media(max-width:768px){.values-grid{grid-template-columns:1fr;}.about-split{grid-template-columns:1fr;}.about-badge{right:10px;bottom:10px;}}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start;}
+@media(max-width:768px){.contact-layout{grid-template-columns:1fr;}}
+.contact-info h2{font-family:var(--font-h);font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:.8rem;}
+.contact-info p{color:var(--text-3);font-size:.95rem;margin-bottom:2rem;}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:1.5rem;}
+.ci-icon{width:48px;height:48px;border-radius:12px;background:var(--orange-lt);display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:1.1rem;flex-shrink:0;}
+.ci-text strong{display:block;font-size:.85rem;font-weight:700;color:var(--navy);}
+.ci-text span{font-size:.85rem;color:var(--text-3);}
+.contact-form{background:#fff;border-radius:20px;padding:36px;box-shadow:var(--sh-md);border:1px solid var(--border);}
+.contact-form h3{font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:1.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.03em;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-b);font-size:.9rem;color:var(--text);background:var(--bg-2);outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);background:#fff;}
+.form-group textarea{resize:vertical;min-height:120px;}
+
+/* ── DASHBOARD ── */
+.app-wrap{display:flex;min-height:calc(100vh - 72px);}
+.sidebar{width:248px;flex-shrink:0;background:var(--navy);padding:1.5rem 1rem;display:flex;flex-direction:column;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;}
+.sidebar-logo-row{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2rem;}
+.sb-logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--orange),#f43f5e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;}
+.sb-logo-text{font-weight:800;color:#fff;font-size:1.1rem;}
+.sb-user{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:1.5rem;border-radius:12px;background:rgba(255,255,255,.07);}
+.sb-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f43f5e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;}
+.sb-name{font-size:.85rem;font-weight:600;color:#fff;}
+.sb-role{font-size:.72rem;color:rgba(255,255,255,.4);text-transform:capitalize;}
+.sb-section{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 12px;margin:1rem 0 .4rem;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;border:none;background:none;width:100%;text-align:left;margin-bottom:2px;}
+.sb-item i{width:18px;text-align:center;font-size:.9rem;}
+.sb-item:hover{color:#fff;background:rgba(255,255,255,.07);}
+.sb-item.active{color:#fff;background:var(--orange);}
+.dash-main{flex:1;padding:2.5rem;background:var(--bg-2);min-width:0;overflow-y:auto;}
+.dash-header{margin-bottom:2rem;}
+.dash-header h1{font-family:var(--font-h);font-size:1.8rem;font-weight:700;color:var(--navy);}
+.dash-header p{color:var(--text-3);font-size:.9rem;margin-top:3px;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-bottom:2rem;}
+.stat-card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);border:1px solid var(--border);}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.8rem;}
+.stat-icon.o{background:var(--orange-lt);}.stat-icon.g{background:#dcfce7;}.stat-icon.b{background:#e0f2fe;}.stat-icon.v{background:#ede9fe;}
+.stat-num{font-family:var(--font-h);font-size:1.9rem;font-weight:700;color:var(--navy);line-height:1;}
+.stat-label{font-size:.78rem;color:var(--text-3);margin-top:3px;}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh-sm);border:1px solid var(--border);}
+.card-h{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-h h3{font-weight:700;font-size:.95rem;color:var(--navy);}
+.card-b{padding:20px;}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}.app-wrap{flex-direction:column;}.sidebar{width:100%;height:auto;position:static;}}
+.ci-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.ci-row:last-child{border-bottom:none;}
+.ci-thumb{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-title{font-size:.88rem;font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ci-sub{font-size:.74rem;color:var(--text-3);margin-top:2px;}
+.asgn-row{padding:10px 0;border-bottom:1px solid var(--border);}
+.asgn-row:last-child{border-bottom:none;}
+.asgn-row .title{font-size:.87rem;font-weight:600;color:var(--navy);}
+.asgn-row .meta{display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-3);margin-top:3px;}
+.ins-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--bg-2);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;flex-wrap:wrap;}
+.empty{text-align:center;padding:2rem;color:var(--text-3);font-size:.85rem;}
+.empty i{font-size:1.8rem;display:block;margin-bottom:.5rem;opacity:.3;}
+.asgn-table{width:100%;border-collapse:collapse;}
+.asgn-table th{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);padding:8px 12px;border-bottom:2px solid var(--border);text-align:left;}
+.asgn-table td{padding:11px 12px;font-size:.85rem;border-bottom:1px solid var(--border);}
+.asgn-table tr:last-child td{border-bottom:none;}
+.asgn-table tr:hover td{background:var(--bg-2);}
+.detail-card{border-radius:16px;padding:28px;margin-bottom:1.5rem;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.detail-icon-lg{width:80px;height:80px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;}
+.detail-text h2{font-family:var(--font-h);font-size:1.6rem;font-weight:700;color:var(--navy);}
+.detail-text p{color:var(--text-3);font-size:.92rem;margin-top:.3rem;}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8rem;}
+.module-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:var(--bg-2);border:1px solid var(--border);margin-bottom:8px;transition:all .2s;}
+.module-row:hover{border-color:var(--orange-mid);}
+.mod-num{width:28px;height:28px;border-radius:8px;background:var(--orange-lt);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;}
+.mod-text{flex:1;font-size:.88rem;font-weight:500;color:var(--navy);}
+.mod-type{font-size:.74rem;color:var(--text-3);}
+.back-btn{display:inline-flex;align-items:center;gap:7px;color:var(--slate);font-size:.85rem;cursor:pointer;padding:8px 14px;border-radius:8px;background:#fff;border:1px solid var(--border);margin-bottom:1.5rem;transition:all .2s;font-family:var(--font-b);font-weight:600;}
+.back-btn:hover{color:var(--orange);border-color:var(--orange);}
+
+/* ── AUTH ── */
+.auth-page{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:3rem 1rem;background:linear-gradient(135deg,#fff7ed 0%,#f8fafc 100%);}
+.auth-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:440px;box-shadow:var(--sh-lg);}
+.auth-card h2{font-family:var(--font-h);font-size:1.9rem;font-weight:700;color:var(--navy);}
+.auth-card .sub{color:var(--text-3);font-size:.9rem;margin-bottom:2rem;margin-top:.2rem;}
+.role-toggle{display:flex;gap:6px;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:1.5rem;}
+.role-btn{flex:1;padding:8px;border-radius:8px;border:none;cursor:pointer;font-family:var(--font-b);font-size:.85rem;font-weight:600;background:transparent;color:var(--slate);transition:all .2s;}
+.role-btn.active{background:#fff;color:var(--navy);box-shadow:var(--sh-sm);border:1px solid var(--border);}
+.auth-submit{width:100%;padding:13px;border-radius:12px;background:var(--orange);color:#fff;font-family:var(--font-b);font-size:.95rem;font-weight:700;border:none;cursor:pointer;margin-top:.5rem;transition:all .2s;}
+.auth-submit:hover{background:var(--orange-d);transform:translateY(-1px);box-shadow:0 6px 20px rgba(249,115,22,.35);}
+.auth-switch{text-align:center;font-size:.85rem;color:var(--text-3);margin-top:1rem;}
+.auth-switch a{color:var(--orange);font-weight:600;cursor:pointer;text-decoration:none;}
+.demo-box{margin-top:1.5rem;background:var(--orange-lt);border:1px solid var(--orange-mid);border-radius:10px;padding:12px 14px;font-size:.8rem;color:var(--text-3);}
+.demo-box strong{color:var(--navy);display:block;margin-bottom:4px;}
+code{background:#fff;padding:1px 6px;border-radius:5px;border:1px solid var(--border);font-size:.78rem;color:var(--orange);}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh-lg);animation:scaleIn .25s ease;border:1px solid var(--border);}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.modal-head h3{font-family:var(--font-h);font-size:1.3rem;font-weight:700;color:var(--navy);}
+.modal-close{width:32px;height:32px;border-radius:8px;background:var(--bg-2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--slate);transition:all .2s;font-size:14px;}
+.modal-close:hover{background:var(--orange-lt);color:var(--orange);}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:60px 5% 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+.footer-brand p{font-size:.85rem;line-height:1.7;max-width:260px;}
+.footer-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.footer-logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--orange),#f43f5e);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;}
+.footer-logo-text{color:#fff;font-weight:800;font-size:1.1rem;}
+.footer-col h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:1rem;}
+.footer-col a{display:block;font-size:.83rem;color:rgba(255,255,255,.55);text-decoration:none;margin-bottom:.5rem;cursor:pointer;transition:color .2s;}
+.footer-col a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;flex-wrap:wrap;gap:10px;}
+.footer-socials{display:flex;gap:8px;}
+.footer-socials a{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s;font-size:13px;}
+.footer-socials a:hover{background:var(--orange);color:#fff;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:1.5rem;right:1.5rem;z-index:2000;display:flex;flex-direction:column;gap:10px;}
+.toast{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:.87rem;font-weight:500;color:var(--navy);display:flex;align-items:center;gap:10px;box-shadow:var(--sh-md);animation:slideIn .3s ease;}
+.toast.success{border-left:4px solid var(--emerald);}
+.toast.success i{color:var(--emerald);}
+.toast.error{border-left:4px solid var(--rose);}
+.toast.error i{color:var(--rose);}
+.toast i{color:var(--orange);}
+
+/* ── UTILS ── */
+.container{max-width:1180px;margin:0 auto;}
+.divider{border:none;border-top:1px solid var(--border);margin:1.5rem 0;}
+.w-full{width:100%;}
+.mt-2{margin-top:1rem;}
+.mt-3{margin-top:1.5rem;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ════ NAVBAR ════ -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="goto('home')">
+    <div class="logo-mark">E</div>
+    <span class="logo-text">Edu<span>Flex</span></span>
+  </div>
+  <button class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-link active" id="nl-home" onclick="goto('home')">HOME</button>
+    <button class="nav-link" id="nl-about" onclick="goto('about')">ABOUT</button>
+    <button class="nav-link" id="nl-courses" onclick="goto('courses')">COURSES</button>
+    <button class="nav-link" id="nl-dashboard" style="display:none" onclick="goto('dashboard')">DASHBOARD</button>
+    <button class="nav-link" id="nl-contact" onclick="goto('contact')">CONTACT</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-outline btn-sm" id="btn-login" onclick="goto('auth')">Login</button>
+    <button class="btn btn-orange btn-sm" id="btn-register" onclick="goto('auth');showRegister()">Get Started</button>
+    <div class="nav-chip" id="user-chip" style="display:none">
+      <div class="nav-chip-av" id="chip-av">U</div>
+      <span class="nav-chip-name" id="chip-name">User</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btn-logout" style="display:none" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i></button>
+  </div>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div id="page-home" class="page active">
+  <section class="home-hero">
+    <div class="hero-left">
+      <div class="hero-tag"><i class="fas fa-bolt"></i> #1 LMS Platform in Nigeria</div>
+      <h1>Learn Skills That <em>Actually</em> Matter</h1>
+      <p>Expert-led video courses with real YouTube tutorials, flexible scheduling, and hands-on projects for every level.</p>
+      <div class="hero-btns">
+        <button class="btn btn-orange" onclick="goto('courses')"><i class="fas fa-play-circle"></i> Explore 18 Courses</button>
+        <button class="btn btn-outline" onclick="goto('about')">Learn More →</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="h-stat-num">500+</div><div class="h-stat-label">Students</div></div>
+        <div><div class="h-stat-num">18</div><div class="h-stat-label">Live Courses</div></div>
+        <div><div class="h-stat-num">100+</div><div class="h-stat-label">Video Resources</div></div>
+        <div><div class="h-stat-num">96%</div><div class="h-stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Students">
+        <div class="hero-float-card tl">
+          <div class="hfc-icon" style="background:#fff0f0;font-size:16px">▶</div>
+          <div><div style="font-size:1.1rem;font-weight:800;color:#f97316">100+</div><div style="font-size:.72rem;color:#64748b">YouTube Videos</div></div>
+        </div>
+        <div class="hero-float-card br">
+          <div class="hfc-icon" style="background:#dcfce7;font-size:16px">✓</div>
+          <div><div style="font-size:.82rem">Free Certificate on Completion</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div style="text-align:center"><div class="section-tag">WHY EDUFLEX</div></div>
+    <h2 class="section-title" style="text-align:center;margin-top:.5rem">Everything You Need to Succeed</h2>
+    <p class="section-sub" style="text-align:center;max-width:500px;margin:.5rem auto 0">Video-first learning with curated YouTube resources for every course.</p>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon o">▶</div><h3>YouTube Integration</h3><p>Every course includes curated YouTube playlists and video tutorials from top educators.</p></div>
+      <div class="feat-card"><div class="feat-icon g">🎯</div><h3>Role-Based Dashboards</h3><p>Separate experiences for students and instructors, each with the right tools.</p></div>
+      <div class="feat-card"><div class="feat-icon b">📊</div><h3>Progress Tracking</h3><p>Visual dashboards showing module completion, grades, and streaks in real time.</p></div>
+      <div class="feat-card"><div class="feat-icon v">⚡</div><h3>Live Assignments</h3><p>Submit, get graded, receive instructor feedback — the full academic cycle.</p></div>
+      <div class="feat-card"><div class="feat-icon r">📱</div><h3>Mobile First</h3><p>Works perfectly on any device, even on low-bandwidth connections.</p></div>
+      <div class="feat-card"><div class="feat-icon a">🏆</div><h3>Certificates</h3><p>Earn verifiable certificates upon completing each course successfully.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div style="text-align:center"><div class="section-tag">POPULAR TOPICS</div></div>
+      <h2 class="section-title" style="text-align:center;margin-top:.5rem">Popular Topics to Explore</h2>
+      <p class="section-sub" style="text-align:center">Each course comes with curated YouTube video resources.</p>
+      <div class="courses-grid" id="home-preview"></div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn btn-orange" onclick="goto('courses')">View All 18 Courses →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" style="text-align:center">
+    <div style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border-radius:24px;padding:60px 40px;border:1px solid #fed7aa">
+      <div class="section-tag" style="justify-content:center">GET STARTED TODAY</div>
+      <h2 class="section-title" style="margin-top:.5rem">Start Learning for Free Today</h2>
+      <p style="color:var(--text-3);margin:.8rem auto 2rem;max-width:440px">Hundreds of video-rich courses, real assignments, and expert instructors.</p>
+      <button class="btn btn-orange" onclick="goto('auth');showRegister()"><i class="fas fa-user-plus"></i> Create Free Account</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="footer-logo-row"><div class="footer-logo-mark">E</div><span class="footer-logo-text">EduFlex</span></div><p>Nigeria's premier LMS — built for accessibility, flexibility, and real results.</p><div class="footer-socials" style="margin-top:1rem"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div>
+      <div class="footer-col"><h4>Platform</h4><a onclick="goto('home')">Home</a><a onclick="goto('courses')">Courses</a><a onclick="goto('about')">About</a><a onclick="goto('contact')">Contact</a></div>
+      <div class="footer-col"><h4>Courses</h4><a>Web Development</a><a>Data Science</a><a>Cybersecurity</a><a>AI & Machine Learning</a></div>
+      <div class="footer-col"><h4>Support</h4><a onclick="goto('contact')">Help Center</a><a onclick="goto('contact')">Contact Us</a><a>Privacy Policy</a><a>Terms of Use</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 EduFlex LMS. All rights reserved.</span><span>Built for accessible education in Nigeria</span></div>
+  </footer>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<div id="page-about" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400&q=80')">
+    <div class="page-hero-content"><h1>About Us</h1><div class="breadcrumb">Home / <span>About</span></div></div>
+  </div>
+  <section class="section container">
+    <div class="about-split">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80" alt="Team">
+        <div class="about-badge"><div class="num">500+</div><div class="lbl">Happy Students</div></div>
+      </div>
+      <div class="about-text">
+        <div class="section-tag">OUR STORY</div>
+        <h2>Making Quality Learning Accessible to All</h2>
+        <p>EduFlex was founded in 2024 by educators and technologists who believed quality education shouldn't be limited by geography, bandwidth, or budget.</p>
+        <p>Today we serve hundreds of students across Nigeria with expert-led courses in technology, data science, cybersecurity, and more — all supported with curated YouTube videos and real-world projects.</p>
+        <ul class="check-list">
+          <li>Curated YouTube video resources for every course</li>
+          <li>Taught by experienced industry professionals</li>
+          <li>Real-world projects and certificate programs</li>
+          <li>Flexible schedules that fit your life</li>
+          <li>Student and instructor dashboards built for results</li>
+        </ul>
+        <button class="btn btn-orange" onclick="goto('courses')"><i class="fas fa-book-open"></i> Explore Our Courses</button>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div style="text-align:center"><div class="section-tag">WHAT WE STAND FOR</div></div>
+      <h2 class="section-title" style="text-align:center;margin-top:.5rem">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="val-card"><h4>🎯 Accessibility</h4><p>Quality education for every student regardless of location or device.</p></div>
+        <div class="val-card"><h4>🔥 Excellence</h4><p>High-standard content with no filler — only genuine value.</p></div>
+        <div class="val-card"><h4>🤝 Community</h4><p>Learning is social. We build connections between students and instructors.</p></div>
+        <div class="val-card"><h4>▶ Video-First</h4><p>Curated YouTube resources make complex topics easy to understand.</p></div>
+        <div class="val-card"><h4>📊 Transparency</h4><p>Clear grading, clear feedback, clear progress — always.</p></div>
+        <div class="val-card"><h4>🌍 Impact</h4><p>We measure success by career growth, not just completions.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section container">
+    <div style="text-align:center"><div class="section-tag">MEET THE TEAM</div></div>
+    <h2 class="section-title" style="text-align:center;margin-top:.5rem">The People Behind EduFlex</h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#f97316,#f43f5e)">AE</div><h4>Asuelimen Elijah O.</h4><p>Founder & Lead Developer</p></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#0ea5e9,#8b5cf6)">OO</div><h4>Dr. O. Olanloye</h4><p>Head of Curriculum</p></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">SA</div><h4>Sola Adeyemi</h4><p>UX Designer</p></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316)">TA</div><h4>Tunde Akinola</h4><p>Data Science Instructor</p></div>
+    </div>
+  </section>
+  <footer class="footer"><div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px"><span>© 2026 EduFlex LMS. All rights reserved.</span></div></footer>
+</div>
+
+<!-- ════ COURSES ════ -->
+<div id="page-courses" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80')">
+    <div class="page-hero-content"><h1>Courses</h1><div class="breadcrumb">Home / <span>Courses</span></div></div>
+  </div>
+  <section class="section container">
+    <div style="text-align:center"><div class="section-tag">CATEGORIES</div></div>
+    <h2 class="section-title" style="text-align:center;margin-top:.5rem">Popular Topics to Explore</h2>
+    <p class="section-sub" style="text-align:center">Browse all <strong>18 courses</strong> — each with curated YouTube video resources</p>
+    <div class="cat-filters" style="justify-content:center" id="cat-filters">
+      <button class="cat-btn active" onclick="filterCat('all',this)">All (18)</button>
+      <button class="cat-btn" onclick="filterCat('web',this)">Web Development</button>
+      <button class="cat-btn" onclick="filterCat('data',this)">Data Science</button>
+      <button class="cat-btn" onclick="filterCat('security',this)">Cybersecurity</button>
+      <button class="cat-btn" onclick="filterCat('mobile',this)">Mobile Dev</button>
+      <button class="cat-btn" onclick="filterCat('ai',this)">AI & ML</button>
+    </div>
+    <div class="courses-grid" id="courses-grid"></div>
+  </section>
+  <footer class="footer"><div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px"><span>© 2026 EduFlex LMS.</span></div></footer>
+</div>
+
+<!-- ════ CONTACT ════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=80')">
+    <div class="page-hero-content"><h1>Contact Us</h1><div class="breadcrumb">Home / <span>Contact</span></div></div>
+  </div>
+  <section class="section container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="section-tag">GET IN TOUCH</div>
+        <h2>We'd Love to Hear From You</h2>
+        <p>Questions about a course, account help, or partnership enquiries — we're here for you.</p>
+        <div class="contact-item"><div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div><div class="ci-text"><strong>Location</strong><span>Bowen University, Iwo, Osun State, Nigeria</span></div></div>
+        <div class="contact-item"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div class="ci-text"><strong>Email</strong><span>hello@eduflex.ng</span></div></div>
+        <div class="contact-item"><div class="ci-icon"><i class="fas fa-phone-alt"></i></div><div class="ci-text"><strong>Phone</strong><span>+234 801 234 5678</span></div></div>
+        <div class="contact-item"><div class="ci-icon"><i class="fas fa-clock"></i></div><div class="ci-text"><strong>Hours</strong><span>Mon – Fri, 9:00 AM – 5:00 PM WAT</span></div></div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="c-fn" placeholder="Emeka"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="c-ln" placeholder="Obi"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="c-em" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Subject</label><select id="c-sub"><option>Course Enquiry</option><option>Account Support</option><option>Partnership</option><option>General Question</option><option>Technical Issue</option></select></div>
+        <div class="form-group"><label>Message</label><textarea id="c-msg" placeholder="How can we help you?"></textarea></div>
+        <button class="btn btn-orange w-full" style="padding:13px;border-radius:12px;font-size:.95rem;font-weight:700" onclick="sendContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </section>
+  <footer class="footer"><div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px"><span>© 2026 EduFlex LMS. All rights reserved.</span></div></footer>
+</div>
+
+<!-- ════ AUTH ════ -->
+<div id="page-auth" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem"><div class="logo-mark">E</div><span style="font-weight:800;font-size:1.1rem;color:var(--navy)">EduFlex</span></div>
+      <div id="login-panel">
+        <h2>Welcome Back</h2>
+        <p class="sub">Sign in to continue your learning journey.</p>
+        <div class="form-group"><label>Email</label><input type="email" id="l-em" value="student@bowen.edu"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="l-pw" value="123"></div>
+        <button class="auth-submit" onclick="doLogin()">Sign In →</button>
+        <p class="auth-switch">Don't have an account? <a onclick="showRegister()">Register free</a></p>
+        <div class="demo-box"><strong>🧪 Demo Accounts (password: 123)</strong>Student: <code>student@bowen.edu</code><br>Instructor: <code>instructor@bowen.edu</code></div>
+      </div>
+      <div id="register-panel" style="display:none">
+        <h2>Create Account</h2>
+        <p class="sub">Join hundreds of learners on EduFlex.</p>
+        <div class="role-toggle"><button class="role-btn active" onclick="setRole('student',this)">🎓 Student</button><button class="role-btn" onclick="setRole('instructor',this)">🧑‍🏫 Instructor</button></div>
+        <input type="hidden" id="r-role" value="student">
+        <div class="form-group"><label>Full Name</label><input type="text" id="r-nm" placeholder="Your full name"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="r-em" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="r-pw" placeholder="Create a password"></div>
+        <button class="auth-submit" onclick="doRegister()">Create Account →</button>
+        <p class="auth-switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div id="page-dashboard" class="page">
+  <div class="app-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-logo-row"><div class="sb-logo-mark">E</div><span class="sb-logo-text">EduFlex</span></div>
+      <div class="sb-user"><div class="sb-avatar" id="sb-av">U</div><div><div class="sb-name" id="sb-nm">User</div><div class="sb-role" id="sb-rl">student</div></div></div>
+      <div class="sb-section">MAIN MENU</div>
+      <div id="sb-nav"></div>
+    </aside>
+    <main class="dash-main">
+      <div id="student-view" style="display:none">
+        <div class="dash-header"><h1 id="s-greet">Hello!</h1><p>Here's your learning overview.</p></div>
+        <div class="stats-row" id="s-stats"></div>
+        <div class="two-col">
+          <div class="card"><div class="card-h"><h3>My Enrolled Courses</h3><button class="btn btn-orange btn-sm" onclick="goto('courses')">+ Enrol More</button></div><div class="card-b" id="s-courses"></div></div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card"><div class="card-h"><h3>Pending Assignments</h3></div><div class="card-b" id="s-asgns"></div></div>
+            <div class="card"><div class="card-h"><h3>Recent Grades</h3></div><div class="card-b" id="s-grades"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="instructor-view" style="display:none">
+        <div class="dash-header"><h1 id="i-greet">Hello, Instructor!</h1><p>Manage your courses and students.</p></div>
+        <div class="stats-row" id="i-stats"></div>
+        <div class="card"><div class="card-h"><h3>My Courses</h3><button class="btn btn-orange btn-sm" onclick="openModal('modal-create')"><i class="fas fa-plus"></i> New Course</button></div><div class="card-b" id="i-courses"></div></div>
+      </div>
+      <div id="course-detail" style="display:none">
+        <button class="back-btn" onclick="backFromDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+        <div id="course-detail-content"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-notif" onclick="overlayClose(event,'modal-notif')">
+  <div class="modal-box"><div class="modal-head"><h3>Notifications</h3><button class="modal-close" onclick="closeModal('modal-notif')"><i class="fas fa-times"></i></button></div><div id="notif-body"></div></div>
+</div>
+<div class="modal-overlay" id="modal-create" onclick="overlayClose(event,'modal-create')">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Create New Course</h3><button class="modal-close" onclick="closeModal('modal-create')"><i class="fas fa-times"></i></button></div>
+    <div class="form-group"><label>Course Title</label><input type="text" id="nc-title" placeholder="e.g. Advanced Web Development"></div>
+    <div class="form-group"><label>Description</label><input type="text" id="nc-desc" placeholder="Brief description"></div>
+    <div class="form-group"><label>Category</label><select id="nc-cat"><option value="web">Web Development</option><option value="data">Data Science</option><option value="security">Cybersecurity</option><option value="mobile">Mobile Dev</option><option value="ai">AI & ML</option></select></div>
+    <div class="form-group"><label>Duration (weeks)</label><input type="number" id="nc-dur" value="8" min="1"></div>
+    <button class="auth-submit" onclick="createCourse()">Create Course →</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-submit" onclick="overlayClose(event,'modal-submit')">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Submit Assignment</h3><button class="modal-close" onclick="closeModal('modal-submit')"><i class="fas fa-times"></i></button></div>
+    <div id="submit-info" style="font-size:.88rem;color:var(--text-3);margin-bottom:1rem;padding:12px;background:var(--orange-lt);border-radius:10px"></div>
+    <div class="form-group"><label>Your Submission</label><textarea id="submit-txt" rows="6" placeholder="Write your answer here..."></textarea></div>
+    <button class="auth-submit" onclick="submitAssignment()">Submit →</button>
+  </div>
+</div>
+
+<script>
+/* ════════════ DATA ════════════ */
+const CAT = {
+  web:      {icon:'🌐', th:'th-orange', tag:'tag-orange', name:'Web Dev'},
+  data:     {icon:'📊', th:'th-sky',    tag:'tag-sky',    name:'Data Science'},
+  security: {icon:'🔒', th:'th-rose',   tag:'tag-rose',   name:'Security'},
+  mobile:   {icon:'📱', th:'th-amber',  tag:'tag-amber',  name:'Mobile Dev'},
+  ai:       {icon:'🤖', th:'th-violet', tag:'tag-violet', name:'AI & ML'},
+};
+
+/* COURSE DATABASE — each has video resources with real YouTube links */
+let state = {
+  courses: [
+    {id:1,  title:'Introduction to Computer Science', desc:'Fundamental computing concepts for beginners.', category:'web', instructor_id:2, duration:10, rating:4.8, students:120,
+     modules:['History of Computing','Programming Basics','Data Structures','Algorithms','Capstone'],
+     resources:[
+       {type:'yt', label:'CS50 – Intro to Computer Science (Harvard)', url:'https://www.youtube.com/watch?v=8mAITcNt710', channel:'CS50'},
+       {type:'yt', label:'Computer Science Basics – Full Course', url:'https://www.youtube.com/watch?v=tpIctyqH29Q', channel:'freeCodeCamp'},
+       {type:'yt', label:'How Computers Work – Crash Course', url:'https://www.youtube.com/watch?v=AkFi90lZmXA', channel:'Crash Course'},
+       {type:'doc', label:'CS50 Official Course Notes', url:'https://cs50.harvard.edu/x/2024/', channel:'Harvard'},
+     ]},
+    {id:2,  title:'Web Technologies & Responsive Design', desc:'Build mobile-first websites with HTML, CSS & Bootstrap.', category:'web', instructor_id:2, duration:12, rating:4.9, students:98,
+     modules:['HTML5 Fundamentals','CSS3 Styling','Bootstrap 5','JavaScript Basics','Responsive UI','Final Project'],
+     resources:[
+       {type:'yt', label:'HTML Full Course for Beginners', url:'https://www.youtube.com/watch?v=mU6anWqZJcc', channel:'freeCodeCamp'},
+       {type:'yt', label:'CSS Tutorial – Full Course', url:'https://www.youtube.com/watch?v=OXGznpKZ_sA', channel:'freeCodeCamp'},
+       {type:'yt', label:'Bootstrap 5 Crash Course', url:'https://www.youtube.com/watch?v=4sosXZsdy-s', channel:'Traversy Media'},
+       {type:'doc', label:'MDN Web Docs – HTML & CSS Reference', url:'https://developer.mozilla.org/en-US/docs/Web', channel:'MDN'},
+     ]},
+    {id:3,  title:'Advanced JavaScript & ES6+', desc:'Deep dive into modern JavaScript features and patterns.', category:'web', instructor_id:2, duration:8, rating:4.7, students:74,
+     modules:['ES6 Syntax','Async/Await','Modules','Design Patterns','Testing'],
+     resources:[
+       {type:'yt', label:'JavaScript Full Course – ES6 to ES2022', url:'https://www.youtube.com/watch?v=PkZNo7MFNFg', channel:'freeCodeCamp'},
+       {type:'yt', label:'Async JavaScript & Callbacks', url:'https://www.youtube.com/watch?v=PoRJizFvM7s', channel:'Traversy Media'},
+       {type:'yt', label:'JavaScript Design Patterns', url:'https://www.youtube.com/watch?v=tv-_1er1mWI', channel:'Fireship'},
+       {type:'doc', label:'JavaScript.info – Modern JS Tutorial', url:'https://javascript.info/', channel:'javascript.info'},
+     ]},
+    {id:4,  title:'React.js Frontend Development', desc:'Build powerful SPAs with React hooks and context API.', category:'web', instructor_id:2, duration:10, rating:4.8, students:87,
+     modules:['React Basics','Hooks','State Management','Routing','API Integration','Deployment'],
+     resources:[
+       {type:'yt', label:'React Course for Beginners – Full Tutorial', url:'https://www.youtube.com/watch?v=bMknfKXIFA8', channel:'freeCodeCamp'},
+       {type:'yt', label:'React Hooks Explained', url:'https://www.youtube.com/watch?v=TNhaISOUy6Q', channel:'Fireship'},
+       {type:'yt', label:'React Context API & State Management', url:'https://www.youtube.com/watch?v=5LrDIWkK_Bc', channel:'Traversy Media'},
+       {type:'doc', label:'Official React Documentation', url:'https://react.dev/', channel:'React Docs'},
+     ]},
+    {id:5,  title:'Data Analysis with Python', desc:'Learn pandas, NumPy, and Matplotlib for real data insights.', category:'data', instructor_id:2, duration:8, rating:4.6, students:65,
+     modules:['Python Refresher','Pandas','NumPy','Visualization','Case Study'],
+     resources:[
+       {type:'yt', label:'Pandas Full Course – Data Analysis', url:'https://www.youtube.com/watch?v=vmEHCJofslg', channel:'Keith Galli'},
+       {type:'yt', label:'NumPy Tutorial for Beginners', url:'https://www.youtube.com/watch?v=QUT1VHiLmmI', channel:'freeCodeCamp'},
+       {type:'yt', label:'Matplotlib Full Tutorial', url:'https://www.youtube.com/watch?v=3Xc3CA655Y4', channel:'Sentdex'},
+       {type:'doc', label:'Pandas Official Documentation', url:'https://pandas.pydata.org/docs/', channel:'pandas.pydata.org'},
+     ]},
+    {id:6,  title:'SQL & Database Management', desc:'Master relational databases, queries, and optimisation.', category:'data', instructor_id:2, duration:6, rating:4.5, students:52,
+     modules:['SQL Basics','Joins & Aggregates','Stored Procedures','Optimisation','Project'],
+     resources:[
+       {type:'yt', label:'SQL Full Course for Beginners', url:'https://www.youtube.com/watch?v=HXV3zeQKqGY', channel:'freeCodeCamp'},
+       {type:'yt', label:'MySQL Tutorial – Full Course', url:'https://www.youtube.com/watch?v=7S_tz1z_5bA', channel:'Programming with Mosh'},
+       {type:'yt', label:'SQL Joins Explained Visually', url:'https://www.youtube.com/watch?v=9yeOJ0ZMUYw', channel:'Web Dev Simplified'},
+       {type:'doc', label:'W3Schools SQL Tutorial', url:'https://www.w3schools.com/sql/', channel:'W3Schools'},
+     ]},
+    {id:7,  title:'Machine Learning Fundamentals', desc:'Supervised & unsupervised learning with scikit-learn.', category:'data', instructor_id:2, duration:10, rating:4.9, students:110,
+     modules:['ML Overview','Regression','Classification','Clustering','Model Evaluation','Capstone'],
+     resources:[
+       {type:'yt', label:'Machine Learning Full Course – Andrew Ng (Stanford)', url:'https://www.youtube.com/watch?v=jGwO_UgTS7I', channel:'Stanford Online'},
+       {type:'yt', label:'Scikit-Learn Crash Course', url:'https://www.youtube.com/watch?v=0Lt9w-BxKFQ', channel:'Sentdex'},
+       {type:'yt', label:'ML Algorithms Explained', url:'https://www.youtube.com/watch?v=ukzFI9rgwfU', channel:'Fireship'},
+       {type:'doc', label:'Scikit-Learn Official Documentation', url:'https://scikit-learn.org/stable/', channel:'scikit-learn'},
+     ]},
+    {id:8,  title:'Python for Beginners', desc:'The most beginner-friendly introduction to programming.', category:'data', instructor_id:2, duration:6, rating:4.9, students:210,
+     modules:['Why Python','Variables & Types','Control Flow','Functions','OOP','Final Project'],
+     resources:[
+       {type:'yt', label:'Python Full Course for Beginners', url:'https://www.youtube.com/watch?v=_uQrJ0TkZlc', channel:'Programming with Mosh'},
+       {type:'yt', label:'Python Tutorial – 100 Days of Code', url:'https://www.youtube.com/watch?v=rfscVS0vtbw', channel:'freeCodeCamp'},
+       {type:'yt', label:'Python OOP Tutorial', url:'https://www.youtube.com/watch?v=ZDa-Z5JzLYM', channel:'Corey Schafer'},
+       {type:'doc', label:'Python Official Documentation', url:'https://docs.python.org/3/', channel:'python.org'},
+     ]},
+    {id:9,  title:'Cybersecurity Fundamentals', desc:'Protect systems, networks, and sensitive data from threats.', category:'security', instructor_id:2, duration:6, rating:4.7, students:89,
+     modules:['Security Overview','Network Security','Cryptography','Threat Analysis','Ethical Hacking'],
+     resources:[
+       {type:'yt', label:'Cybersecurity Full Course for Beginners', url:'https://www.youtube.com/watch?v=U_P23SqJaDc', channel:'freeCodeCamp'},
+       {type:'yt', label:'Network Security Basics', url:'https://www.youtube.com/watch?v=E03gh1huvW4', channel:'Professor Messer'},
+       {type:'yt', label:'Introduction to Cryptography', url:'https://www.youtube.com/watch?v=AQDCe585Lnc', channel:'Simply Explained'},
+       {type:'doc', label:'OWASP Security Guidelines', url:'https://owasp.org/www-project-top-ten/', channel:'OWASP'},
+     ]},
+    {id:10, title:'Ethical Hacking & Penetration Testing', desc:'Hands-on pentesting using Kali Linux and real tools.', category:'security', instructor_id:2, duration:10, rating:4.8, students:76,
+     modules:['Pen Test Methodology','Recon','Scanning','Exploitation','Reporting'],
+     resources:[
+       {type:'yt', label:'Ethical Hacking Full Course', url:'https://www.youtube.com/watch?v=3Kq1MIfTWCE', channel:'freeCodeCamp'},
+       {type:'yt', label:'Kali Linux Tutorial for Beginners', url:'https://www.youtube.com/watch?v=lZAoFs75_cs', channel:'NetworkChuck'},
+       {type:'yt', label:'Nmap Tutorial – Full Course', url:'https://www.youtube.com/watch?v=4t4kBkMsDbQ', channel:'HackerSploit'},
+       {type:'doc', label:'Kali Linux Official Docs', url:'https://www.kali.org/docs/', channel:'Kali Linux'},
+     ]},
+    {id:11, title:'Network Security & Firewalls', desc:'Configure firewalls, VPNs, and intrusion detection systems.', category:'security', instructor_id:2, duration:7, rating:4.5, students:38,
+     modules:['OSI Model','Firewalls','VPN Config','IDS/IPS','Security Policies'],
+     resources:[
+       {type:'yt', label:'Networking Full Course – OSI Model & More', url:'https://www.youtube.com/watch?v=qiQR5rTSshw', channel:'freeCodeCamp'},
+       {type:'yt', label:'Firewall Tutorial – pfSense Setup', url:'https://www.youtube.com/watch?v=lUzSsX4T4WQ', channel:'Lawrence Systems'},
+       {type:'yt', label:'VPN Explained in 6 Minutes', url:'https://www.youtube.com/watch?v=R-JUOpCgTZc', channel:'PowerCert'},
+       {type:'doc', label:'Cisco Network Security Guide', url:'https://www.cisco.com/c/en/us/products/security/', channel:'Cisco'},
+     ]},
+    {id:12, title:'Android App Development', desc:'Build Android apps with Kotlin from scratch.', category:'mobile', instructor_id:2, duration:10, rating:4.6, students:61,
+     modules:['Kotlin Basics','Android Studio','UI Design','Navigation','APIs','Publishing'],
+     resources:[
+       {type:'yt', label:'Android Development Full Course for Beginners', url:'https://www.youtube.com/watch?v=EOfCEhWq8sg', channel:'freeCodeCamp'},
+       {type:'yt', label:'Kotlin Full Course for Android', url:'https://www.youtube.com/watch?v=F9UC9DY-vIU', channel:'freeCodeCamp'},
+       {type:'yt', label:'Build Your First Android App', url:'https://www.youtube.com/watch?v=aKJftHCIEBs', channel:'Google'},
+       {type:'doc', label:'Android Developer Docs (Official)', url:'https://developer.android.com/guide', channel:'Google'},
+     ]},
+    {id:13, title:'iOS Development with Swift', desc:'Create native iOS apps for iPhone and iPad.', category:'mobile', instructor_id:2, duration:10, rating:4.7, students:49,
+     modules:['Swift Basics','UIKit','SwiftUI','Networking','App Store'],
+     resources:[
+       {type:'yt', label:'Swift Programming Full Course for Beginners', url:'https://www.youtube.com/watch?v=comQ1-x2a1Q', channel:'freeCodeCamp'},
+       {type:'yt', label:'SwiftUI Complete Tutorial', url:'https://www.youtube.com/watch?v=F2ojC6TNwws', channel:'CodeWithChris'},
+       {type:'yt', label:'iOS App Development – Build a Real App', url:'https://www.youtube.com/watch?v=y2ccML-fTwg', channel:'Sean Allen'},
+       {type:'doc', label:'Apple Developer Documentation', url:'https://developer.apple.com/documentation/', channel:'Apple'},
+     ]},
+    {id:14, title:'React Native Cross-Platform Apps', desc:'Build once, deploy everywhere — iOS and Android.', category:'mobile', instructor_id:2, duration:9, rating:4.8, students:82,
+     modules:['React Native Basics','Navigation','State','Native Modules','Publishing'],
+     resources:[
+       {type:'yt', label:'React Native Tutorial for Beginners', url:'https://www.youtube.com/watch?v=0-S5a0eXPoc', channel:'Programming with Mosh'},
+       {type:'yt', label:'React Native Full Course 2024', url:'https://www.youtube.com/watch?v=6oFuwhIibo4', channel:'freeCodeCamp'},
+       {type:'yt', label:'Expo React Native Crash Course', url:'https://www.youtube.com/watch?v=VozPNrt-LfE', channel:'Traversy Media'},
+       {type:'doc', label:'React Native Official Documentation', url:'https://reactnative.dev/docs/getting-started', channel:'reactnative.dev'},
+     ]},
+    {id:15, title:'Artificial Intelligence Fundamentals', desc:'From decision trees to deep learning — a complete overview.', category:'ai', instructor_id:2, duration:12, rating:4.9, students:134,
+     modules:['AI History','Search Algorithms','Machine Learning','Neural Nets','NLP','Vision','Project'],
+     resources:[
+       {type:'yt', label:'AI Full Course for Beginners', url:'https://www.youtube.com/watch?v=JMUxmLyrhSk', channel:'freeCodeCamp'},
+       {type:'yt', label:'AI Explained – Neural Networks', url:'https://www.youtube.com/watch?v=aircAruvnKk', channel:'3Blue1Brown'},
+       {type:'yt', label:'Introduction to Artificial Intelligence', url:'https://www.youtube.com/watch?v=2ePf9rue1Ao', channel:'Simplilearn'},
+       {type:'doc', label:'Google AI Learning Resources', url:'https://ai.google/education/', channel:'Google AI'},
+     ]},
+    {id:16, title:'Deep Learning with TensorFlow', desc:'Build and train neural networks for real-world tasks.', category:'ai', instructor_id:2, duration:12, rating:4.8, students:97,
+     modules:['TensorFlow Basics','CNNs','RNNs','Transfer Learning','Deployment'],
+     resources:[
+       {type:'yt', label:'TensorFlow 2.0 Full Tutorial', url:'https://www.youtube.com/watch?v=tPYj3fFJGjk', channel:'freeCodeCamp'},
+       {type:'yt', label:'Neural Networks and Deep Learning', url:'https://www.youtube.com/watch?v=CS4cs9xVecg', channel:'3Blue1Brown'},
+       {type:'yt', label:'CNN Explained – Convolutional Neural Networks', url:'https://www.youtube.com/watch?v=YRhxdVk_sIs', channel:'Deeplizard'},
+       {type:'doc', label:'TensorFlow Official Documentation', url:'https://www.tensorflow.org/learn', channel:'TensorFlow'},
+     ]},
+    {id:17, title:'Natural Language Processing', desc:'Text classification, sentiment analysis, and chatbots.', category:'ai', instructor_id:2, duration:8, rating:4.7, students:58,
+     modules:['NLP Basics','Text Preprocessing','Word Embeddings','Transformers','Project'],
+     resources:[
+       {type:'yt', label:'NLP with Python – Full Course', url:'https://www.youtube.com/watch?v=M7SWr5xObkA', channel:'freeCodeCamp'},
+       {type:'yt', label:'Transformers Explained – Attention is All You Need', url:'https://www.youtube.com/watch?v=4Bdc55j80l8', channel:'Yannic Kilcher'},
+       {type:'yt', label:'Build a Chatbot with Python & NLP', url:'https://www.youtube.com/watch?v=wypMjon7ckQ', channel:'Tech with Tim'},
+       {type:'doc', label:'Hugging Face NLP Course', url:'https://huggingface.co/learn/nlp-course', channel:'Hugging Face'},
+     ]},
+    {id:18, title:'Node.js & Express Backend Development', desc:'Build scalable REST APIs with Node.js and Express.js.', category:'web', instructor_id:2, duration:8, rating:4.7, students:73,
+     modules:['Node.js Basics','Express Setup','REST APIs','Authentication','Database Integration','Deployment'],
+     resources:[
+       {type:'yt', label:'Node.js Full Course for Beginners', url:'https://www.youtube.com/watch?v=f2EqECiTBL8', channel:'freeCodeCamp'},
+       {type:'yt', label:'Express.js Crash Course', url:'https://www.youtube.com/watch?v=SccSCuHhOw0', channel:'Traversy Media'},
+       {type:'yt', label:'Build a REST API with Node & Express', url:'https://www.youtube.com/watch?v=l8WPWK9mS5M', channel:'Web Dev Simplified'},
+       {type:'doc', label:'Node.js Official Documentation', url:'https://nodejs.org/en/docs', channel:'nodejs.org'},
+     ]},
+  ],
+  enrollments:[
+    {id:1,student_id:1,course_id:1,progress:65},
+    {id:2,student_id:1,course_id:5,progress:30},
+  ],
+  assignments:[
+    {id:1,course_id:1,title:'Data Types Worksheet',due:'2026-04-28',desc:'Complete the data types worksheet.'},
+    {id:2,course_id:2,title:'Build a Responsive Landing Page',due:'2026-05-05',desc:'Create a responsive landing page with Bootstrap 5.'},
+    {id:3,course_id:5,title:'Python Data Analysis Report',due:'2026-05-10',desc:'Analyse the provided CSV dataset.'},
+  ],
+  submissions:[
+    {id:1,assignment_id:2,student_id:1,text:'My submission',grade:92,feedback:'Excellent work! Fully responsive and clean.'},
+  ],
+  notifications:[
+    {id:1,message:'"Build a Responsive Landing Page" graded: 92/100 🎉',read:false,time:'2 hours ago'},
+    {id:2,message:'New module added to Web Technologies course',read:false,time:'Yesterday'},
+    {id:3,message:'Deadline: Data Types Worksheet – 28 Apr',read:true,time:'3 days ago'},
+  ],
+  users:[
+    {id:1,name:'Asuelimen Elijah O',role:'student',email:'student@bowen.edu'},
+    {id:2,name:'Dr. O. Olanloye',role:'instructor',email:'instructor@bowen.edu'},
+  ],
+  nextId:{course:19,enrollment:3,assignment:4,submission:2}
+};
+
+function save(){try{localStorage.setItem('ef3',JSON.stringify(state));}catch(e){}}
+function load(){try{const s=localStorage.getItem('ef3');if(s)state={...state,...JSON.parse(s)};}catch(e){}}
+load();
+
+let currentUser=null;
+let submittingId=null;
+let currentCat='all';
+
+/* ════════ ROUTING ════════ */
+function goto(p){
+  ['home','about','courses','contact','auth','dashboard'].forEach(id=>document.getElementById('page-'+id).classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const nl=document.getElementById('nl-'+p);if(nl)nl.classList.add('active');
+  if(p==='courses')renderCourses(currentCat);
+  if(p==='home')renderHomePreview();
+  if(p==='dashboard'){if(!currentUser){goto('auth');return;}renderDashboard();}
+  document.getElementById('nav-links').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleNav(){document.getElementById('nav-links').classList.toggle('open');}
+
+/* ════════ COURSE CARDS ════════ */
+function courseCardHTML(c,showAction){
+  const cat=CAT[c.category]||CAT.web;
+  const enrolled=currentUser?!!state.enrollments.find(e=>e.student_id===currentUser.id&&e.course_id===c.id):false;
+  const prog=enrolled?(state.enrollments.find(e=>e.student_id===currentUser.id&&e.course_id===c.id)||{}).progress||0:0;
+  return `<div class="course-card" onclick="openCourse(${c.id})">
+    <div class="cc-thumb ${cat.th}">${cat.icon}</div>
+    <div class="cc-body">
+      <span class="cc-tag ${cat.tag}">${cat.name}</span>
+      <div class="cc-title">${c.title}</div>
+      <div class="cc-instructor"><i class="fas fa-user-tie" style="color:var(--orange);font-size:12px"></i> Dr. O. Olanloye</div>
+      <div class="cc-meta"><span>📖 ${c.modules.length} modules</span><span>⏱ ${c.duration}w</span><span>▶ ${c.resources.length} videos</span></div>
+      ${enrolled?`<div class="progress-bar" style="margin-bottom:4px"><div class="progress-fill" style="width:${prog}%"></div></div><div style="font-size:.7rem;color:var(--text-3)">${prog}% complete</div>`:''}
+      <div class="cc-footer">
+        <div class="cc-rating"><i class="fas fa-star" style="font-size:11px"></i> ${c.rating} <span style="color:var(--text-3);font-weight:400">(${c.students})</span></div>
+        ${enrolled?'<span class="pill pill-green">✓ Enrolled</span>':showAction?`<button class="btn btn-orange btn-sm" onclick="event.stopPropagation();quickEnrol(${c.id})">Enrol Free</button>`:'<span style="font-size:.82rem;font-weight:700;color:var(--orange)">Free</span>'}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomePreview(){document.getElementById('home-preview').innerHTML=state.courses.slice(0,6).map(c=>courseCardHTML(c,false)).join('');}
+function renderCourses(cat='all'){
+  currentCat=cat;
+  const list=cat==='all'?state.courses:state.courses.filter(c=>c.category===cat);
+  document.getElementById('courses-grid').innerHTML=list.map(c=>courseCardHTML(c,true)).join('');
+}
+function filterCat(cat,btn){document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCourses(cat);}
+
+function quickEnrol(cid){
+  if(!currentUser){toast('Please login to enrol.','error');goto('auth');return;}
+  if(currentUser.role!=='student'){toast('Only students can enrol in courses.','error');return;}
+  if(state.enrollments.find(e=>e.student_id===currentUser.id&&e.course_id===cid)){toast('Already enrolled!');return;}
+  state.enrollments.push({id:state.nextId.enrollment++,student_id:currentUser.id,course_id:cid,progress:0});
+  save();toast('Enrolled successfully! 🎉','success');
+  renderCourses(currentCat);
+}
+
+/* ════════ COURSE DETAIL ════════ */
+function openCourse(cid){
+  const c=state.courses.find(x=>x.id===cid);if(!c)return;
+  const cat=CAT[c.category]||CAT.web;
+  const enrollment=currentUser?state.enrollments.find(e=>e.student_id===currentUser.id&&e.course_id===cid):null;
+  const prog=enrollment?enrollment.progress:0;
+  const asgns=state.assignments.filter(a=>a.course_id===cid);
+  const subs=currentUser?state.submissions.filter(s=>s.student_id===currentUser.id):[];
+
+  const modulesHTML=c.modules.map((m,i)=>`
+    <div class="module-row">
+      <div class="mod-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="mod-text">${m}</div>
+      <div class="mod-type">${['Lecture','Video','Reading','Workshop','Lab'][i%5]}</div>
+      ${i<Math.floor(prog/100*c.modules.length)?'<span class="pill pill-green">Done ✓</span>':''}
+    </div>`).join('');
+
+  /* VIDEO RESOURCES */
+  const resourcesHTML=c.resources.map(r=>{
+    const isYT=r.type==='yt';
+    const ytId=isYT?extractYTId(r.url):'';
+    const thumb=isYT?`https://img.youtube.com/vi/${ytId}/mqdefault.jpg`:'';
+    return `<div class="resource-item">
+      <div class="res-icon ${isYT?'yt':r.type==='doc'?'doc':'link'}">
+        ${isYT?'▶':r.type==='doc'?'📄':'🔗'}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="res-title">${r.label}</div>
+        <div class="res-sub">${r.channel} ${isYT?'· YouTube':'· Documentation'}</div>
+      </div>
+      <a href="${r.url}" target="_blank" class="${isYT?'btn-yt':'btn-link'} btn" style="flex-shrink:0;text-decoration:none">
+        ${isYT?'<i class="fab fa-youtube"></i> Watch':'<i class="fas fa-external-link-alt"></i> Open'}
+      </a>
+    </div>`;
+  }).join('');
+
+  /* ASSIGNMENTS TABLE */
+  const asgnHTML=asgns.length?`
+    <hr class="divider">
+    <h3 style="font-weight:700;color:var(--navy);margin-bottom:1rem;font-size:1rem">📝 Assignments</h3>
+    <div style="overflow-x:auto"><table class="asgn-table">
+      <thead><tr><th>Assignment</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>${asgns.map(a=>{
+        const sub=subs.find(s=>s.assignment_id===a.id);
+        let status='',action='';
+        if(sub&&sub.grade!=null)status=`<span class="pill pill-green">Graded: ${sub.grade}/100</span>`;
+        else if(sub)status=`<span class="pill pill-sky">Submitted</span>`;
+        else status=`<span class="pill pill-orange">Pending</span>`;
+        if(!sub&&enrollment)action=`<button class="btn btn-orange btn-sm" onclick="openSubmit(${a.id})">Submit</button>`;
+        return `<tr><td style="font-weight:600">${a.title}</td><td>${a.due}</td><td>${status}</td><td>${action}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>`:'' ;
+
+  const enrolBtn=currentUser&&currentUser.role==='student'&&!enrollment
+    ?`<button class="btn btn-orange btn-sm" onclick="quickEnrol(${cid});openCourse(${cid})" style="margin-top:10px"><i class="fas fa-plus"></i> Enrol Now – Free</button>`:'';
+  const progressHTML=enrollment?`<div style="margin-top:12px"><div class="progress-bar" style="max-width:240px"><div class="progress-fill" style="width:${prog}%"></div></div><div style="font-size:.76rem;color:var(--text-3);margin-top:4px">${prog}% complete</div></div>`:'';
+
+  document.getElementById('course-detail-content').innerHTML=`
+    <div class="detail-card ${cat.th}">
+      <div class="detail-icon-lg ${cat.th}">${cat.icon}</div>
+      <div class="detail-text">
+        <span class="cc-tag ${cat.tag}">${cat.name}</span>
+        <h2>${c.title}</h2>
+        <p>${c.desc}</p>
+        <div class="badge-row">
+          <span class="pill pill-orange">📖 ${c.modules.length} modules</span>
+          <span class="pill pill-orange">⏱ ${c.duration} weeks</span>
+          <span class="pill pill-orange">⭐ ${c.rating}/5.0</span>
+          <span class="pill pill-orange">👥 ${c.students} students</span>
+          <span class="pill pill-orange">▶ ${c.resources.length} resources</span>
+        </div>
+        ${progressHTML}${enrolBtn}
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-h"><h3>Course Modules (${c.modules.length})</h3></div>
+      <div class="card-b">${modulesHTML}</div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-h">
+        <h3>📺 Video Resources & Links</h3>
+        <span class="pill pill-orange" style="font-size:.7rem">${c.resources.length} resources</span>
+      </div>
+      <div class="card-b">
+        <p style="font-size:.84rem;color:var(--text-3);margin-bottom:1rem">Curated YouTube tutorials and documentation links for this course. Click to open in a new tab.</p>
+        <div class="resource-list">${resourcesHTML}</div>
+      </div>
+    </div>
+    ${asgnHTML}
+  `;
+
+  if(currentUser){
+    document.getElementById('student-view').style.display='none';
+    document.getElementById('instructor-view').style.display='none';
+    document.getElementById('course-detail').style.display='';
+    goto('dashboard');
+    document.getElementById('course-detail').style.display='';
+  } else {
+    goto('courses');
+    toast('Login to enrol and track your progress!');
+  }
+}
+
+function extractYTId(url){
+  try{const u=new URL(url);return u.searchParams.get('v')||u.pathname.split('/').pop();}catch(e){return '';}
+}
+
+function backFromDetail(){document.getElementById('course-detail').style.display='none';renderDashboard();}
+
+/* ════════ DASHBOARD ════════ */
+function renderDashboard(){
+  const u=currentUser;
+  const init=u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sb-av').textContent=init;
+  document.getElementById('sb-nm').textContent=u.name;
+  document.getElementById('sb-rl').textContent=u.role;
+  const nav=document.getElementById('sb-nav');
+  if(u.role==='student'){
+    nav.innerHTML=`
+      <button class="sb-item active" onclick="renderDashboard()"><i class="fas fa-home"></i>Dashboard</button>
+      <button class="sb-item" onclick="goto('courses')"><i class="fas fa-book-open"></i>Browse Courses</button>
+      <button class="sb-item" onclick="openModal('modal-notif')"><i class="fas fa-bell"></i>Notifications <span class="pill pill-orange" style="margin-left:auto;font-size:.65rem">${state.notifications.filter(n=>!n.read).length}</span></button>
+      <button class="sb-item" onclick="goto('contact')"><i class="fas fa-headset"></i>Support</button>
+      <button class="sb-item" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i>Logout</button>`;
+  } else {
+    nav.innerHTML=`
+      <button class="sb-item active" onclick="renderDashboard()"><i class="fas fa-home"></i>Dashboard</button>
+      <button class="sb-item" onclick="openModal('modal-create')"><i class="fas fa-plus"></i>New Course</button>
+      <button class="sb-item" onclick="goto('courses')"><i class="fas fa-book-open"></i>All Courses</button>
+      <button class="sb-item" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i>Logout</button>`;
+  }
+  document.getElementById('course-detail').style.display='none';
+  if(u.role==='student'){document.getElementById('student-view').style.display='';document.getElementById('instructor-view').style.display='none';renderStudentDash();}
+  else{document.getElementById('instructor-view').style.display='';document.getElementById('student-view').style.display='none';renderInstructorDash();}
+}
+
+function renderStudentDash(){
+  const u=currentUser;
+  const enrs=state.enrollments.filter(e=>e.student_id===u.id);
+  const subs=state.submissions.filter(s=>s.student_id===u.id);
+  const graded=subs.filter(s=>s.grade!=null);
+  const avg=graded.length?Math.round(graded.reduce((a,s)=>a+s.grade,0)/graded.length):'—';
+  document.getElementById('s-greet').textContent='Hello, '+u.name.split(' ')[0]+'! 👋';
+  document.getElementById('s-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-icon o">📚</div><div class="stat-num">${enrs.length}</div><div class="stat-label">Enrolled</div></div>
+    <div class="stat-card"><div class="stat-icon b">✅</div><div class="stat-num">${subs.length}</div><div class="stat-label">Submitted</div></div>
+    <div class="stat-card"><div class="stat-icon g">🏆</div><div class="stat-num">${avg}</div><div class="stat-label">Avg Grade</div></div>
+    <div class="stat-card"><div class="stat-icon v">📅</div><div class="stat-num">${state.assignments.filter(a=>enrs.find(e=>e.course_id===a.course_id)&&!subs.find(s=>s.assignment_id===a.id)).length}</div><div class="stat-label">Pending</div></div>`;
+  document.getElementById('s-courses').innerHTML=enrs.length
+    ?enrs.map(e=>{
+        const c=state.courses.find(x=>x.id===e.course_id);if(!c)return'';
+        const cat=CAT[c.category]||CAT.web;
+        return`<div class="ci-row"><div class="ci-thumb ${cat.th}">${cat.icon}</div><div class="ci-info"><div class="ci-title">${c.title}</div><div class="progress-bar" style="margin-top:5px"><div class="progress-fill" style="width:${e.progress}%"></div></div><div class="ci-sub">${e.progress}% complete · ▶ ${c.resources.length} resources</div></div><button class="btn btn-orange btn-sm" onclick="openCourse(${c.id})">Open →</button></div>`;
+      }).join('')
+    :'<div class="empty"><i class="fas fa-book-open"></i>No courses yet.<br><button class="btn btn-orange btn-sm" onclick="goto(\'courses\')" style="margin-top:8px">Browse Courses</button></div>';
+
+  const pending=state.assignments.filter(a=>{const en=enrs.find(e=>e.course_id===a.course_id);const sub=state.submissions.find(s=>s.assignment_id===a.id&&s.student_id===u.id);return en&&!sub;});
+  document.getElementById('s-asgns').innerHTML=pending.length
+    ?pending.map(a=>`<div class="asgn-row"><div class="title">${a.title}</div><div class="meta"><span>${state.courses.find(c=>c.id===a.course_id)?.title||'—'}</span><span class="pill pill-rose">Due ${a.due}</span></div></div>`).join('')
+    :'<div class="empty"><i class="fas fa-check-circle"></i>All caught up!</div>';
+
+  document.getElementById('s-grades').innerHTML=graded.length
+    ?graded.map(s=>{const a=state.assignments.find(x=>x.id===s.assignment_id);return`<div class="asgn-row"><div class="title">${a?a.title:'Assignment'}</div><div class="meta"><span style="color:var(--text-3);font-size:.74rem">${s.feedback||'—'}</span><span class="pill pill-green">${s.grade}/100</span></div></div>`;}).join('')
+    :'<div class="empty"><i class="fas fa-star"></i>No grades yet</div>';
+}
+
+function renderInstructorDash(){
+  const u=currentUser;
+  const mine=state.courses.filter(c=>c.instructor_id===u.id);
+  const totalStu=mine.reduce((a,c)=>a+state.enrollments.filter(e=>e.course_id===c.id).length,0);
+  document.getElementById('i-greet').textContent='Welcome, '+u.name.split(' ')[0]+'! 🧑‍🏫';
+  document.getElementById('i-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-icon o">📚</div><div class="stat-num">${mine.length}</div><div class="stat-label">My Courses</div></div>
+    <div class="stat-card"><div class="stat-icon b">👥</div><div class="stat-num">${totalStu}</div><div class="stat-label">Students</div></div>
+    <div class="stat-card"><div class="stat-icon g">📝</div><div class="stat-num">${state.assignments.filter(a=>mine.find(c=>c.id===a.course_id)).length}</div><div class="stat-label">Assignments</div></div>`;
+  document.getElementById('i-courses').innerHTML=mine.length
+    ?mine.map(c=>{
+        const cat=CAT[c.category]||CAT.web;
+        const en=state.enrollments.filter(e=>e.course_id===c.id).length;
+        return`<div class="ins-row"><div style="display:flex;align-items:center;gap:12px"><div class="ci-thumb ${cat.th}">${cat.icon}</div><div><div style="font-weight:700;font-size:.9rem;color:var(--navy)">${c.title}</div><div style="font-size:.74rem;color:var(--text-3)">📖 ${c.modules.length} modules · 👥 ${en} students · ▶ ${c.resources?c.resources.length:0} resources</div></div></div><button class="btn btn-orange btn-sm" onclick="openCourse(${c.id})">Manage →</button></div>`;
+      }).join('')
+    :'<div class="empty"><i class="fas fa-plus-circle"></i>No courses yet.</div>';
+}
+
+function createCourse(){
+  const title=document.getElementById('nc-title').value.trim();
+  const desc=document.getElementById('nc-desc').value.trim();
+  const cat=document.getElementById('nc-cat').value;
+  const dur=parseInt(document.getElementById('nc-dur').value)||8;
+  if(!title){toast('Please enter a course title.','error');return;}
+  state.courses.push({id:state.nextId.course++,title,desc:desc||'Course description coming soon.',category:cat,instructor_id:currentUser.id,duration:dur,rating:0,students:0,modules:['Introduction','Core Concepts','Practical Work','Assessment','Summary'],resources:[{type:'yt',label:'Introduction to '+title,url:'https://www.youtube.com/results?search_query='+encodeURIComponent(title),channel:'YouTube Search'}]});
+  save();closeModal('modal-create');toast('Course created! 📚','success');renderInstructorDash();
+}
+
+/* ════════ ASSIGNMENTS ════════ */
+function openSubmit(aid){
+  submittingId=aid;
+  const a=state.assignments.find(x=>x.id===aid);
+  const c=a?state.courses.find(x=>x.id===a.course_id):null;
+  document.getElementById('submit-info').innerHTML=`<strong>${a?a.title:'—'}</strong> &nbsp;·&nbsp; ${c?c.title:''} &nbsp;·&nbsp; Due: ${a?a.due:''}`;
+  document.getElementById('submit-txt').value='';
+  openModal('modal-submit');
+}
+function submitAssignment(){
+  const text=document.getElementById('submit-txt').value.trim();
+  if(!text){toast('Please write something.','error');return;}
+  const ex=state.submissions.find(s=>s.assignment_id===submittingId&&s.student_id===currentUser.id);
+  if(ex)ex.text=text;
+  else state.submissions.push({id:state.nextId.submission++,assignment_id:submittingId,student_id:currentUser.id,text,grade:null,feedback:null});
+  save();closeModal('modal-submit');toast('Assignment submitted! ✅','success');
+  const a=state.assignments.find(x=>x.id===submittingId);if(a)openCourse(a.course_id);
+}
+
+/* ════════ AUTH ════════ */
+function showLogin(){document.getElementById('login-panel').style.display='';document.getElementById('register-panel').style.display='none';}
+function showRegister(){document.getElementById('login-panel').style.display='none';document.getElementById('register-panel').style.display='';}
+function setRole(r,btn){document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('r-role').value=r;}
+function doLogin(){
+  const em=document.getElementById('l-em').value.trim();
+  const pw=document.getElementById('l-pw').value;
+  if(!em||!pw){toast('Fill in all fields.','error');return;}
+  if(pw!=='123'){toast('Wrong password. Hint: 123','error');return;}
+  const u=state.users.find(x=>x.email===em);
+  if(!u){toast('Account not found.','error');return;}
+  loginAs(u);goto('dashboard');
+}
+function doRegister(){
+  const nm=document.getElementById('r-nm').value.trim();
+  const em=document.getElementById('r-em').value.trim();
+  const pw=document.getElementById('r-pw').value;
+  const role=document.getElementById('r-role').value;
+  if(!nm||!em||!pw){toast('Fill in all fields.','error');return;}
+  if(state.users.find(u=>u.email===em)){toast('Email already registered.','error');return;}
+  const u={id:Date.now(),name:nm,role,email:em};
+  state.users.push(u);save();loginAs(u);goto('dashboard');
+}
+function loginAs(u){
+  currentUser=u;
+  document.getElementById('btn-login').style.display='none';
+  document.getElementById('btn-register').style.display='none';
+  document.getElementById('user-chip').style.display='';
+  document.getElementById('btn-logout').style.display='';
+  document.getElementById('nl-dashboard').style.display='';
+  document.getElementById('chip-av').textContent=u.name[0].toUpperCase();
+  document.getElementById('chip-name').textContent=u.name.split(' ')[0];
+  toast('Welcome, '+u.name.split(' ')[0]+'! 👋','success');
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('btn-login').style.display='';
+  document.getElementById('btn-register').style.display='';
+  document.getElementById('user-chip').style.display='none';
+  document.getElementById('btn-logout').style.display='none';
+  document.getElementById('nl-dashboard').style.display='none';
+  goto('home');toast('Logged out successfully.');
+}
+
+/* ════════ CONTACT ════════ */
+function sendContact(){
+  const fn=document.getElementById('c-fn').value.trim();
+  const em=document.getElementById('c-em').value.trim();
+  const msg=document.getElementById('c-msg').value.trim();
+  if(!fn||!em||!msg){toast('Please fill in all required fields.','error');return;}
+  toast('Message sent! We\'ll reply within 24 hours. ✉️','success');
+  ['c-fn','c-ln','c-em','c-msg'].forEach(id=>{document.getElementById(id).value='';});
+}
+
+/* ════════ NOTIFICATIONS ════════ */
+function openModal(id){
+  if(id==='modal-notif'){
+    document.getElementById('notif-body').innerHTML=state.notifications.map(n=>`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div><div style="font-size:.87rem;color:var(--navy)">${n.message}</div><div style="font-size:.74rem;color:var(--text-3);margin-top:3px">${n.time}</div></div>
+        ${!n.read?'<span class="pill pill-rose" style="flex-shrink:0">New</span>':''}
+      </div>`).join('');
+    state.notifications.forEach(n=>n.read=true);save();
+  }
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function overlayClose(e,id){if(e.target===e.currentTarget)closeModal(id);}
+
+/* ════════ TOAST ════════ */
+function toast(msg,type=''){
+  const t=document.createElement('div');
+  t.className='toast'+(type?' '+type:'');
+  t.innerHTML=`<i class="fas ${type==='success'?'fa-check-circle':type==='error'?'fa-times-circle':'fa-info-circle'}"></i> ${msg}`;
+  document.getElementById('toast-wrap').appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+}
+
+/* INIT */
+renderHomePreview();
+</script>
+
+<!-- ═══════════════════════════════════════════
+     ACCESSIBILITY TOOLBAR
+═══════════════════════════════════════════ -->
+<style>
+/* ── FLOATING TRIGGER BUTTON ── */
+#a11y-trigger {
+  position: fixed; bottom: 28px; left: 28px; z-index: 8000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #1a56db; color: #fff;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(26,86,219,.45);
+  transition: transform .2s, box-shadow .2s;
+  font-size: 24px;
+}
+#a11y-trigger:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(26,86,219,.6); }
+#a11y-trigger:focus { outline: 3px solid #f97316; outline-offset: 3px; }
+
+/* ── PANEL ── */
+#a11y-panel {
+  position: fixed; bottom: 96px; left: 28px; z-index: 8001;
+  width: 320px; max-height: 80vh; overflow-y: auto;
+  background: #ffffff; border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18), 0 4px 16px rgba(0,0,0,.1);
+  border: 1.5px solid #e2e8f0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: none; animation: a11ySlide .25s ease;
+}
+#a11y-panel.open { display: block; }
+@keyframes a11ySlide { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+.a11y-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1.5px solid #f1f5f9;
+  background: linear-gradient(135deg, #1a56db, #1e40af);
+  border-radius: 16px 16px 0 0;
+  color: #fff;
+}
+.a11y-header h2 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin: 0; }
+.a11y-close {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: rgba(255,255,255,.15); border: none; cursor: pointer; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+  transition: background .2s;
+}
+.a11y-close:hover { background: rgba(255,255,255,.25); }
+
+.a11y-body { padding: 16px; }
+
+/* SECTION HEADERS */
+.a11y-section-title {
+  font-size: .68rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .1em; color: #94a3b8; margin: 14px 0 8px; padding: 0 2px;
+}
+.a11y-section-title:first-child { margin-top: 0; }
+
+/* TOGGLE ROWS */
+.a11y-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  margin-bottom: 7px; cursor: pointer; transition: all .2s;
+}
+.a11y-row:hover { border-color: #1a56db; background: #eff6ff; }
+.a11y-row-left { display: flex; align-items: center; gap: 10px; }
+.a11y-row-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.a11y-row-icon.blue   { background: #dbeafe; }
+.a11y-row-icon.green  { background: #dcfce7; }
+.a11y-row-icon.violet { background: #ede9fe; }
+.a11y-row-icon.amber  { background: #fffbeb; }
+.a11y-row-icon.rose   { background: #fff1f2; }
+.a11y-row-icon.teal   { background: #ccfbf1; }
+.a11y-row-label { font-size: .84rem; font-weight: 600; color: #0f172a; }
+.a11y-row-sub   { font-size: .72rem; color: #64748b; margin-top: 1px; }
+
+/* TOGGLE SWITCH */
+.a11y-toggle {
+  width: 40px; height: 22px; border-radius: 11px;
+  background: #cbd5e1; border: none; cursor: pointer;
+  position: relative; transition: background .25s; flex-shrink: 0;
+}
+.a11y-toggle::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform .25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.a11y-toggle.on { background: #1a56db; }
+.a11y-toggle.on::after { transform: translateX(18px); }
+
+/* SLIDER ROW */
+.a11y-slider-row { padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 7px; }
+.a11y-slider-label { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 600; color: #0f172a; margin-bottom: 8px; }
+.a11y-slider-label span { color: #1a56db; font-weight: 700; }
+.a11y-slider { width: 100%; height: 6px; border-radius: 3px; accent-color: #1a56db; cursor: pointer; }
+
+/* BUTTON GROUP */
+.a11y-btn-group { display: flex; gap: 6px; margin-bottom: 7px; }
+.a11y-btn {
+  flex: 1; padding: 9px 8px; border-radius: 9px; border: 1.5px solid #e2e8f0;
+  background: #f8fafc; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .82rem; font-weight: 600; color: #475569; transition: all .2s;
+}
+.a11y-btn:hover { border-color: #1a56db; color: #1a56db; background: #eff6ff; }
+.a11y-btn.active { background: #1a56db; color: #fff; border-color: #1a56db; }
+
+/* RESET */
+.a11y-reset {
+  width: 100%; padding: 11px; border-radius: 10px; margin-top: 10px;
+  background: #fff1f2; color: #e11d48; border: 1.5px solid #fecdd3;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem; font-weight: 700;
+  cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.a11y-reset:hover { background: #e11d48; color: #fff; }
+
+/* WCAG BADGE */
+.a11y-wcag {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 12px; padding: 8px; border-radius: 8px;
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  font-size: .72rem; font-weight: 600; color: #15803d;
+}
+
+/* ── ACCESSIBILITY EFFECTS APPLIED TO <html> ── */
+
+/* High contrast */
+html.a11y-contrast * { filter: contrast(1.5) !important; }
+html.a11y-contrast .a11y-panel, html.a11y-contrast #a11y-trigger { filter: none !important; }
+
+/* Invert colours */
+html.a11y-invert { filter: invert(1) hue-rotate(180deg); }
+html.a11y-invert img, html.a11y-invert video { filter: invert(1) hue-rotate(180deg); }
+html.a11y-invert .a11y-panel, html.a11y-invert #a11y-trigger { filter: none !important; }
+
+/* Greyscale */
+html.a11y-greyscale { filter: grayscale(1); }
+html.a11y-greyscale .a11y-panel, html.a11y-greyscale #a11y-trigger { filter: none !important; }
+
+/* Dyslexia font */
+html.a11y-dyslexia * { font-family: 'Comic Sans MS', 'Chalkboard SE', cursive !important; letter-spacing: .06em !important; word-spacing: .18em !important; line-height: 1.9 !important; }
+
+/* Reading guide */
+#a11y-reading-guide {
+  position: fixed; left: 0; right: 0; height: 48px; z-index: 7999;
+  background: rgba(255,250,150,.35); border-top: 2px solid #f59e0b;
+  border-bottom: 2px solid #f59e0b; pointer-events: none;
+  display: none; transition: top .05s;
+}
+#a11y-reading-guide.visible { display: block; }
+
+/* Focus highlight */
+html.a11y-focus *:focus {
+  outline: 4px solid #f97316 !important;
+  outline-offset: 4px !important;
+  border-radius: 4px !important;
+}
+
+/* Link underlines */
+html.a11y-links a { text-decoration: underline !important; text-underline-offset: 3px !important; }
+
+/* Animations off */
+html.a11y-no-anim *, html.a11y-no-anim *::before, html.a11y-no-anim *::after {
+  animation: none !important; transition: none !important;
+}
+
+/* Big cursor */
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2L28 14L17 17L13 28Z' fill='%23f97316' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"), auto !important; }
+
+/* Highlight text on hover for reading */
+html.a11y-highlight p:hover, html.a11y-highlight li:hover, html.a11y-highlight td:hover { background: #fef9c3 !important; border-radius: 4px; }
+
+/* Text spacing */
+html.a11y-spacing p, html.a11y-spacing li, html.a11y-spacing span, html.a11y-spacing div { letter-spacing: .05em !important; word-spacing: .16em !important; line-height: 2 !important; }
+</style>
+
+<!-- Reading guide overlay -->
+<div id="a11y-reading-guide" role="presentation" aria-hidden="true"></div>
+
+<!-- Floating trigger -->
+<button id="a11y-trigger" onclick="a11yTogglePanel()" aria-label="Open Accessibility Toolbar" title="Accessibility Tools">
+  ♿
+</button>
+
+<!-- Accessibility Panel -->
+<div id="a11y-panel" role="dialog" aria-modal="true" aria-label="Accessibility Toolbar">
+  <div class="a11y-header">
+    <h2>♿ Accessibility Tools</h2>
+    <button class="a11y-close" onclick="a11yTogglePanel()" aria-label="Close accessibility panel">✕</button>
+  </div>
+  <div class="a11y-body">
+
+    <!-- VISION -->
+    <div class="a11y-section-title">👁 Vision</div>
+
+    <div class="a11y-slider-row">
+      <div class="a11y-slider-label">Text Size <span id="font-size-val">100%</span></div>
+      <input type="range" class="a11y-slider" id="font-size-slider" min="80" max="200" step="5" value="100"
+        oninput="a11yFontSize(this.value)" aria-label="Adjust text size">
+    </div>
+
+    <div class="a11y-slider-row">
+      <div class="a11y-slider-label">Line Height <span id="line-height-val">1.6</span></div>
+      <input type="range" class="a11y-slider" id="line-height-slider" min="1" max="3" step="0.1" value="1.6"
+        oninput="a11yLineHeight(this.value)" aria-label="Adjust line height">
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('contrast','a11y-contrast')" tabindex="0" role="switch" aria-checked="false" id="row-contrast">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon violet">🔆</div>
+        <div><div class="a11y-row-label">High Contrast</div><div class="a11y-row-sub">Enhances colour contrast</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-contrast" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('invert','a11y-invert')" tabindex="0" role="switch" aria-checked="false" id="row-invert">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon blue">🌑</div>
+        <div><div class="a11y-row-label">Invert Colours</div><div class="a11y-row-sub">Dark mode alternative</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-invert" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('greyscale','a11y-greyscale')" tabindex="0" role="switch" aria-checked="false" id="row-greyscale">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon teal">⬜</div>
+        <div><div class="a11y-row-label">Greyscale</div><div class="a11y-row-sub">For colour blindness</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-greyscale" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-section-title">👁 Colour Filters</div>
+    <div class="a11y-btn-group">
+      <button class="a11y-btn" id="cf-none"    onclick="a11yColorFilter('none')"        aria-pressed="true">Normal</button>
+      <button class="a11y-btn" id="cf-prot"    onclick="a11yColorFilter('protanopia')"  aria-pressed="false">Protanopia</button>
+      <button class="a11y-btn" id="cf-deut"    onclick="a11yColorFilter('deuteranopia')"aria-pressed="false">Deuteranopia</button>
+      <button class="a11y-btn" id="cf-trit"    onclick="a11yColorFilter('tritanopia')"  aria-pressed="false">Tritanopia</button>
+    </div>
+
+    <!-- READING -->
+    <div class="a11y-section-title">📖 Reading</div>
+
+    <div class="a11y-row" onclick="a11yToggle('dyslexia','a11y-dyslexia')" tabindex="0" role="switch" aria-checked="false" id="row-dyslexia">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon amber">🔤</div>
+        <div><div class="a11y-row-label">Dyslexia-Friendly Font</div><div class="a11y-row-sub">Easier letter spacing & font</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-dyslexia" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('spacing','a11y-spacing')" tabindex="0" role="switch" aria-checked="false" id="row-spacing">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon green">↔</div>
+        <div><div class="a11y-row-label">Text Spacing</div><div class="a11y-row-sub">More word & letter space</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-spacing" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('highlight','a11y-highlight')" tabindex="0" role="switch" aria-checked="false" id="row-highlight">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon amber">🖊</div>
+        <div><div class="a11y-row-label">Highlight on Hover</div><div class="a11y-row-sub">Highlights text paragraphs</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-highlight" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('readguide','');" tabindex="0" role="switch" aria-checked="false" id="row-readguide">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon teal">📏</div>
+        <div><div class="a11y-row-label">Reading Guide</div><div class="a11y-row-sub">Yellow line follows cursor</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-readguide" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('links','a11y-links')" tabindex="0" role="switch" aria-checked="false" id="row-links">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon blue">🔗</div>
+        <div><div class="a11y-row-label">Underline All Links</div><div class="a11y-row-sub">Makes links easier to spot</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-links" aria-hidden="true"></button>
+    </div>
+
+    <!-- MOTOR -->
+    <div class="a11y-section-title">🖱 Motor & Navigation</div>
+
+    <div class="a11y-row" onclick="a11yToggle('cursor','a11y-cursor')" tabindex="0" role="switch" aria-checked="false" id="row-cursor">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon rose">🖱</div>
+        <div><div class="a11y-row-label">Large Cursor</div><div class="a11y-row-sub">Bigger pointer for low vision</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-cursor" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('focus','a11y-focus')" tabindex="0" role="switch" aria-checked="false" id="row-focus">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon blue">⌨</div>
+        <div><div class="a11y-row-label">Keyboard Focus Highlight</div><div class="a11y-row-sub">Visible focus for tab users</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-focus" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-row" onclick="a11yToggle('no-anim','a11y-no-anim')" tabindex="0" role="switch" aria-checked="false" id="row-no-anim">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon violet">⏹</div>
+        <div><div class="a11y-row-label">Stop Animations</div><div class="a11y-row-sub">For motion sensitivity (epilepsy)</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-no-anim" aria-hidden="true"></button>
+    </div>
+
+    <!-- TTS -->
+    <div class="a11y-section-title">🔊 Screen Reader / TTS</div>
+
+    <div class="a11y-row" onclick="a11yToggle('tts','');" tabindex="0" role="switch" aria-checked="false" id="row-tts">
+      <div class="a11y-row-left">
+        <div class="a11y-row-icon green">🔊</div>
+        <div><div class="a11y-row-label">Text-to-Speech</div><div class="a11y-row-sub">Click any text to hear it read</div></div>
+      </div>
+      <button class="a11y-toggle" id="tog-tts" aria-hidden="true"></button>
+    </div>
+
+    <div class="a11y-slider-row" id="tts-speed-row" style="display:none">
+      <div class="a11y-slider-label">Speech Speed <span id="tts-speed-val">1.0×</span></div>
+      <input type="range" class="a11y-slider" id="tts-speed-slider" min="0.5" max="2" step="0.1" value="1"
+        oninput="a11yTTSSpeed(this.value)" aria-label="Text to speech speed">
+    </div>
+
+    <div class="a11y-slider-row">
+      <div class="a11y-slider-label">Page Zoom <span id="zoom-val">100%</span></div>
+      <input type="range" class="a11y-slider" id="zoom-slider" min="70" max="150" step="5" value="100"
+        oninput="a11yZoom(this.value)" aria-label="Adjust page zoom">
+    </div>
+
+    <button class="a11y-reset" onclick="a11yReset()">↺ Reset All Settings</button>
+
+    <div class="a11y-wcag">
+      ✓ WCAG 2.1 AA Compliant &nbsp;·&nbsp; ♿ Accessible Design
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════ ACCESSIBILITY ENGINE ═══════════ */
+const a11yState = {
+  contrast:false, invert:false, greyscale:false,
+  dyslexia:false, spacing:false, highlight:false,
+  readguide:false, links:false, cursor:false,
+  focus:false, 'no-anim':false, tts:false,
+  colorFilter:'none'
+};
+
+function a11yTogglePanel(){
+  const p=document.getElementById('a11y-panel');
+  p.classList.toggle('open');
+  document.getElementById('a11y-trigger').setAttribute('aria-expanded', p.classList.contains('open'));
+}
+
+function a11yToggle(key, cssClass){
+  a11yState[key] = !a11yState[key];
+  const tog = document.getElementById('tog-'+key);
+  const row = document.getElementById('row-'+key);
+  if(tog){ tog.classList.toggle('on', a11yState[key]); }
+  if(row){ row.setAttribute('aria-checked', a11yState[key]); }
+
+  // Apply CSS class to html element
+  if(cssClass) document.documentElement.classList.toggle(cssClass, a11yState[key]);
+
+  // Special cases
+  if(key==='readguide'){
+    const g=document.getElementById('a11y-reading-guide');
+    g.classList.toggle('visible', a11yState[key]);
+    if(a11yState[key]){
+      document.addEventListener('mousemove', a11yMoveGuide);
+    } else {
+      document.removeEventListener('mousemove', a11yMoveGuide);
+    }
+  }
+  if(key==='tts'){
+    document.getElementById('tts-speed-row').style.display = a11yState[key]?'':'none';
+    if(a11yState[key]){
+      document.addEventListener('click', a11yTTSClick, true);
+      toast('TTS enabled — click any text to hear it read aloud 🔊','success');
+    } else {
+      document.removeEventListener('click', a11yTTSClick, true);
+      window.speechSynthesis && window.speechSynthesis.cancel();
+    }
+  }
+  a11ySave();
+}
+
+function a11yMoveGuide(e){
+  const g=document.getElementById('a11y-reading-guide');
+  g.style.top = (e.clientY - 24 + window.scrollY) + 'px';
+}
+
+function a11yTTSClick(e){
+  if(!a11yState.tts) return;
+  // Don't speak if click is inside the a11y panel itself
+  if(e.target.closest('#a11y-panel') || e.target.closest('#a11y-trigger')) return;
+  const el = e.target;
+  const text = el.innerText || el.textContent || el.alt || el.placeholder || el.value || '';
+  const clean = text.trim().slice(0,500);
+  if(!clean || clean.length < 2) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(clean);
+  utt.rate = parseFloat(document.getElementById('tts-speed-slider').value)||1;
+  utt.lang = 'en-US';
+  window.speechSynthesis.speak(utt);
+  // Visual flash on the element
+  el.style.outline = '3px solid #f97316';
+  el.style.borderRadius = '4px';
+  setTimeout(()=>{ el.style.outline=''; el.style.borderRadius=''; }, 1200);
+}
+
+function a11yTTSSpeed(val){
+  document.getElementById('tts-speed-val').textContent = parseFloat(val).toFixed(1)+'×';
+}
+
+function a11yFontSize(val){
+  document.documentElement.style.fontSize = (val/100)*16 + 'px';
+  document.getElementById('font-size-val').textContent = val+'%';
+  a11ySave();
+}
+
+function a11yLineHeight(val){
+  const v = parseFloat(val).toFixed(1);
+  document.body.style.lineHeight = v;
+  document.getElementById('line-height-val').textContent = v;
+  a11ySave();
+}
+
+function a11yZoom(val){
+  document.body.style.zoom = val/100;
+  document.getElementById('zoom-val').textContent = val+'%';
+  a11ySave();
+}
+
+function a11yColorFilter(type){
+  // Remove all colour filter buttons' active state
+  ['none','prot','deut','trit'].forEach(k=>document.getElementById('cf-'+k).classList.remove('active'));
+  document.getElementById('cf-'+({none:'none',protanopia:'prot',deuteranopia:'deut',tritanopia:'trit'}[type]||'none')).classList.add('active');
+  const svgFilters = {
+    none:'',
+    protanopia:'<svg style="position:absolute;width:0;height:0"><defs><filter id="cf"><feColorMatrix type="matrix" values="0.567,0.433,0,0,0, 0.558,0.442,0,0,0, 0,0.242,0.758,0,0, 0,0,0,1,0"/></filter></defs></svg>',
+    deuteranopia:'<svg style="position:absolute;width:0;height:0"><defs><filter id="cf"><feColorMatrix type="matrix" values="0.625,0.375,0,0,0, 0.7,0.3,0,0,0, 0,0.3,0.7,0,0, 0,0,0,1,0"/></filter></defs></svg>',
+    tritanopia:'<svg style="position:absolute;width:0;height:0"><defs><filter id="cf"><feColorMatrix type="matrix" values="0.95,0.05,0,0,0, 0,0.433,0.567,0,0, 0,0.475,0.525,0,0, 0,0,0,1,0"/></filter></defs></svg>',
+  };
+  document.getElementById('a11y-cf-svg')?.remove();
+  if(type!=='none'){
+    const d=document.createElement('div');
+    d.id='a11y-cf-svg'; d.innerHTML=svgFilters[type];
+    document.body.appendChild(d);
+    document.body.style.filter='url(#cf)';
+  } else {
+    document.body.style.filter='';
+  }
+  a11yState.colorFilter=type;
+  a11ySave();
+}
+
+function a11ySave(){
+  try{
+    localStorage.setItem('a11y_prefs', JSON.stringify({
+      ...a11yState,
+      fontSize: document.getElementById('font-size-slider').value,
+      lineHeight: document.getElementById('line-height-slider').value,
+      zoom: document.getElementById('zoom-slider').value,
+    }));
+  }catch(e){}
+}
+
+function a11yReset(){
+  // Turn off all toggles
+  Object.keys(a11yState).forEach(k=>{
+    if(a11yState[k]===true){ a11yToggle(k, 'a11y-'+k); }
+  });
+  // Reset sliders
+  a11yFontSize(100); document.getElementById('font-size-slider').value=100;
+  a11yLineHeight(1.6); document.getElementById('line-height-slider').value=1.6;
+  a11yZoom(100); document.getElementById('zoom-slider').value=100;
+  // Reset colour filter
+  a11yColorFilter('none');
+  // Clear html classes
+  document.documentElement.className='';
+  document.documentElement.style.fontSize='';
+  document.body.style.lineHeight='';
+  document.body.style.zoom='';
+  document.body.style.filter='';
+  document.getElementById('a11y-reading-guide').classList.remove('visible');
+  document.removeEventListener('mousemove', a11yMoveGuide);
+  document.removeEventListener('click', a11yTTSClick, true);
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('tts-speed-row').style.display='none';
+  localStorage.removeItem('a11y_prefs');
+  toast('Accessibility settings reset.','success');
+}
+
+
+(function a11yLoad(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('a11y_prefs')||'{}');
+    if(saved.fontSize){ a11yFontSize(saved.fontSize); document.getElementById('font-size-slider').value=saved.fontSize; }
+    if(saved.lineHeight){ a11yLineHeight(saved.lineHeight); document.getElementById('line-height-slider').value=saved.lineHeight; }
+    if(saved.zoom){ a11yZoom(saved.zoom); document.getElementById('zoom-slider').value=saved.zoom; }
+    const toggleKeys=['contrast','invert','greyscale','dyslexia','spacing','highlight','links','cursor','focus','no-anim'];
+    toggleKeys.forEach(k=>{ if(saved[k]) a11yToggle(k,'a11y-'+k); });
+    if(saved.tts) a11yToggle('tts','');
+    if(saved.readguide) a11yToggle('readguide','');
+    if(saved.colorFilter && saved.colorFilter!=='none') a11yColorFilter(saved.colorFilter);
+  }catch(e){}
+})();
+
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && document.getElementById('a11y-panel').classList.contains('open')){
+    a11yTogglePanel();
+    document.getElementById('a11y-trigger').focus();
+  }
+});
+</script>
+</body>
+</html>
